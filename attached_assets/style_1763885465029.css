@@ -1,0 +1,158 @@
+/* Reset and base styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fafafb;
+  color: #1a2222;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px; 
+  background: #184363;
+  color: #fff;
+  position: sticky;
+  top: 0;
+}
+
+.logo img {
+  height: 60px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 34px;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1em;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #e8b530;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg,#e8b53022 0%, #18436322 100%);
+  text-align: center;
+  padding: 100px 20px 60px 20px;
+}
+
+.hero h1 {
+  font-size: 2.4em;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+/* About Section */
+.about {
+  padding: 45px 20px;
+  background: #f1f3f6;
+  max-width: 850px;
+  margin: 0 auto 30px auto;
+  border-radius: 18px;
+}
+
+/* Services */
+.services {
+  padding: 30px 0;
+  text-align: center;
+}
+
+.service-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.card {
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(29,44,65,.08);
+  border-radius: 9px;
+  padding: 25px 22px;
+  min-width: 270px;
+  max-width: 320px;
+}
+
+.card h3 {
+  color: #184363;
+}
+
+/* Procedures */
+.procedures {
+  background: #e8b53011;
+  padding: 30px 20px;
+  max-width: 800px;
+  margin: 0 auto 35px auto;
+  border-radius: 13px;
+}
+
+.procedures ol {
+  margin: 12px 0 18px 18px;
+  font-size: 1.08em;
+}
+
+/* Contact */
+.contact {
+  padding: 40px 20px;
+  background: #f1f3f6;
+  max-width: 780px;
+  margin: 0 auto;
+  border-radius: 17px;
+}
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#contact-form input, #contact-form textarea {
+  padding: 13px;
+  border: 1px solid #ccd8e2;
+  border-radius: 7px;
+  outline: none;
+  resize: vertical;
+}
+
+#contact-form button {
+  padding: 12px 0;
+  background: #184363;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.21s;
+}
+
+#contact-form button:hover {
+  background: #e8b530;
+  color: #184363;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px 7px;
+  background: #1a2222;
+  color: #fff;
+  margin-top: 38px;
+}
