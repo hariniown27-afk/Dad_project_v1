@@ -208,6 +208,10 @@ document.addEventListener('DOMContentLoaded', function() {
           }, 300);
         }
       });
+      
+      setTimeout(() => {
+        updateVisibleItems();
+      }, 350);
     });
   });
 
@@ -229,10 +233,24 @@ document.addEventListener('DOMContentLoaded', function() {
     );
   }
 
-  function openLightbox(index) {
+  function openLightbox(itemElement) {
     updateVisibleItems();
+    
+    const index = visibleGalleryItems.indexOf(itemElement);
+    
+    if (index < 0 || index >= visibleGalleryItems.length) {
+      console.error('Invalid lightbox index:', index);
+      return;
+    }
+    
     currentLightboxIndex = index;
     const item = visibleGalleryItems[index];
+    
+    if (!item) {
+      console.error('No item found at index:', index);
+      return;
+    }
+    
     const img = item.querySelector('img');
     const title = item.querySelector('h3').textContent;
     const subtitle = item.querySelector('p').textContent;
@@ -276,16 +294,17 @@ document.addEventListener('DOMContentLoaded', function() {
   expandBtns.forEach((btn, index) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const itemIndex = Array.from(galleryItems).indexOf(btn.closest('.gallery-item'));
-      openLightbox(Array.from(visibleGalleryItems).indexOf(galleryItems[itemIndex]));
+      const galleryItem = btn.closest('.gallery-item');
+      if (galleryItem && galleryItem.style.display !== 'none') {
+        openLightbox(galleryItem);
+      }
     });
   });
 
   galleryItems.forEach((item, index) => {
     item.addEventListener('click', () => {
-      const visibleIndex = Array.from(visibleGalleryItems).indexOf(item);
-      if (visibleIndex !== -1) {
-        openLightbox(visibleIndex);
+      if (item.style.display !== 'none') {
+        openLightbox(item);
       }
     });
   });
